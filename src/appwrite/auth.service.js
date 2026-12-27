@@ -15,49 +15,52 @@ class AuthService {
   // might not get used in this project
   async createAccount({ email, password, name }) {
     try {
-      const userAccount = await this.account.create(
-        ID.unique(),
+      const userAccount = await this.account.create({
+        userId: ID.unique(),
         email,
         password,
         name,
-      );
+      });
 
       if (userAccount) {
-        // call login method
-        this.login({ email, password });
-      } else return userAccount;
-    } catch (error) {
-      throw error;
-    }
+        // await login so errors and session creation aren't dropped
+        return await this.login({ email, password });
+      }
 
-    return null;
+      return userAccount;
+    } catch (error) {
+      console.log("account creation error: ", error);
+      return false;
+    }
   }
 
   async login({ email, password }) {
     try {
-      return await this.account.createEmailPasswordSession(email, password);
+      return await this.account.createEmailPasswordSession({
+        email,
+        password,
+      });
     } catch (error) {
-      throw error;
+      console.log("login error: ", error);
+      return false;
     }
-
-    return null;
   }
 
   async getCurrentUser() {
     try {
       return await this.account.get();
     } catch (error) {
-      throw error;
+      console.log("user error: ", error);
+      return false;
     }
-
-    return null;
   }
 
   async logout() {
     try {
-      return this.account.deleteSessions();
+      return await this.account.deleteSessions();
     } catch (error) {
-      throw error;
+      console.log("logout error: ", error);
+      return false;
     }
   }
 }
