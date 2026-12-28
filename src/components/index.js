@@ -1,4 +1,6 @@
 import Header from "./Header/Header";
 import Footer from "./Footer/Footer";
+import Container from "./Container/container";
+import Logout from "./Header/Logout";
 
-export { Header, Footer };
+export { Header, Footer, Container, Logout };
