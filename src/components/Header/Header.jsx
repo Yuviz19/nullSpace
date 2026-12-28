@@ -1,7 +1,6 @@
 import { Link, useNavigate } from "react-router";
 import { useSelector } from "react-redux";
-import Container from "../../components";
-import Logout from "../../components";
+import { Container, Logout } from "../../components";
 
 function Header() {
   const authStatus = useSelector((state) => state.auth.status);
@@ -11,11 +10,6 @@ function Header() {
       name: "Home",
       slug: "/",
       active: true,
-    },
-    {
-      name: "Login",
-      slug: "/login",
-      active: !authStatus,
     },
     {
       name: "All Posts",

@@ -3,6 +3,6 @@ import authReducer from "./auth.slice.js";
 
 export const store = configureStore({
   reducer: {
-    authReducer,
+    auth: authReducer,
   },
 });

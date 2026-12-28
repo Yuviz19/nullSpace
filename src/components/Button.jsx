@@ -1,5 +1,5 @@
 function Button(props) {
-  return <div>{props.name}</div>;
+  return <button type={props.type}>{props.name}</button>;
 }
 
 export default Button;
