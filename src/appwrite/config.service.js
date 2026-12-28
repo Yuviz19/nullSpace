@@ -14,7 +14,14 @@ export class Service {
     this.bucket = new Storage(this.client);
   }
 
-  async createPost({ title, content, featuredImage, createdBy, slug }) {
+  async createPost({
+    title,
+    content,
+    featuredImage,
+    createdBy,
+    slug,
+    status = "draft",
+  }) {
     try {
       return await this.tablesDB.createRow({
         databaseId: conf.appwriteDBID,
@@ -25,6 +32,7 @@ export class Service {
           content,
           featuredImage,
           createdBy,
+          status,
         },
       });
     } catch (error) {
@@ -33,9 +41,9 @@ export class Service {
     }
   }
 
-  async updatePost(slug, { title, content, featuredImage }) {
+  async updatePost(slug, { title, content, featuredImage, status }) {
     try {
-      return await this.tablesDB.upsertRow({
+      return await this.tablesDB.updateRow({
         databaseId: conf.appwriteDBID,
         tableId: conf.appwriteCollectionID,
         rowId: slug,
@@ -43,6 +51,7 @@ export class Service {
           title,
           content,
           featuredImage,
+          ...(status !== undefined && { status }),
         },
       });
     } catch (error) {
@@ -79,16 +88,33 @@ export class Service {
     }
   }
 
-  async listPosts() {
+  async listPosts({
+    limit = 10,
+    offset = 0,
+    publishedOnly = true,
+    queries = [],
+  } = {}) {
     try {
+      const queryList = [
+        Query.orderDesc("$updatedAt"),
+        Query.limit(limit),
+        Query.offset(offset),
+        Query.equal("status", "published"),
+        ...queries,
+      ];
+
+      if (publishedOnly) {
+        queryList.unshift(Query.equal("status", "published"));
+      }
+
       return await this.tablesDB.listRows({
         databaseId: conf.appwriteDBID,
         tableId: conf.appwriteCollectionID,
-        queries: [Query.orderDesc("updatedAt")],
+        queries: queryList,
       });
     } catch (error) {
-      console.log("error on listing posts: ", error);
-      return false;
+      console.error("error on listing posts:", error);
+      return { rows: [], total: 0 };
     }
   }
 
