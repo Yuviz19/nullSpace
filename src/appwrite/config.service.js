@@ -99,7 +99,6 @@ export class Service {
         Query.orderDesc("$updatedAt"),
         Query.limit(limit),
         Query.offset(offset),
-        Query.equal("status", "published"),
         ...queries,
       ];
 
