@@ -22,7 +22,7 @@ export default function App() {
       .finally(() => {
         setLoading(false);
       });
-  }, []);
+  }, [dispatch]);
 
   return !loading ? (
     <div>

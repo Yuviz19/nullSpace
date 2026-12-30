@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { login as authLogin } from "../store/auth.slice";
-import { Button, Input } from "../components";
+import { login as authLogin } from "../store/auth.slice.js";
+import Button from "./Button.jsx";
+import Input from "./Input.jsx";
 import { useDispatch } from "react-redux";
 import authService from "../appwrite/auth.service";
 import { useForm } from "react-hook-form";
@@ -41,7 +42,7 @@ export default function Login() {
     <div>
       <div>
         <h2>Login to your account</h2>
-        {error && <p>Error while logging in</p>}
+        {error && <p>{error}</p>}
       </div>
       <form onSubmit={handleSubmit(login)}>
         <Input
@@ -66,7 +67,7 @@ export default function Login() {
           {...register("password", {
             required: "Password is required",
             minLength: {
-              value: 5,
+              value: 8,
               message: "Password should be minimum 8 characters long",
             },
             maxLength: {

@@ -36,7 +36,7 @@ export class Service {
         },
       });
     } catch (error) {
-      console.log("error on post creation: ", error);
+      console.error("error on post creation: ", error);
       return false;
     }
   }
@@ -50,12 +50,12 @@ export class Service {
         data: {
           title,
           content,
-          featuredImage,
+          ...(featuredImage !== undefined && { featuredImage }),
           ...(status !== undefined && { status }),
         },
       });
     } catch (error) {
-      console.log("error on updating post: ", error);
+      console.error("error on updating post: ", error);
       return false;
     }
   }
@@ -70,7 +70,7 @@ export class Service {
 
       return true;
     } catch (error) {
-      console.log("error on deleting post: ", error);
+      console.error("error on deleting post: ", error);
       return false;
     }
   }
@@ -83,7 +83,7 @@ export class Service {
         rowId: slug,
       });
     } catch (error) {
-      console.log("error while getting post: ", error);
+      console.error("error while getting post: ", error);
       return false;
     }
   }
@@ -127,7 +127,7 @@ export class Service {
         file,
       });
     } catch (error) {
-      console.log("error on uploading file", error);
+      console.error("error on uploading file", error);
       return false;
     }
   }
@@ -141,7 +141,7 @@ export class Service {
 
       return true;
     } catch (error) {
-      console.log("error on deleting file: ", error);
+      console.error("error on deleting file: ", error);
       return false;
     }
   }
@@ -153,7 +153,7 @@ export class Service {
         fileId,
       });
     } catch (error) {
-      console.log("error on getting file: ", error);
+      console.error("error on getting file: ", error);
       return false;
     }
   }

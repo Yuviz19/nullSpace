@@ -1,5 +1,9 @@
-function Button(props) {
-  return <button type={props.type}>{props.name}</button>;
+function Button({ name, type = "button", children, ...props }) {
+  return (
+    <button type={type} {...props}>
+      {children ?? name}
+    </button>
+  );
 }
 
 export default Button;

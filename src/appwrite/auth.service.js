@@ -29,7 +29,7 @@ class AuthService {
 
       return userAccount;
     } catch (error) {
-      console.log("account creation error: ", error);
+      console.error("account creation error: ", error);
       return false;
     }
   }
@@ -41,7 +41,7 @@ class AuthService {
         password,
       });
     } catch (error) {
-      console.log("login error: ", error);
+      console.error("login error: ", error);
       return false;
     }
   }
@@ -50,7 +50,7 @@ class AuthService {
     try {
       return await this.account.get();
     } catch (error) {
-      console.log("user error: ", error);
+      console.error("user error: ", error);
       return false;
     }
   }
@@ -59,7 +59,7 @@ class AuthService {
     try {
       return await this.account.deleteSessions();
     } catch (error) {
-      console.log("logout error: ", error);
+      console.error("logout error: ", error);
       return false;
     }
   }

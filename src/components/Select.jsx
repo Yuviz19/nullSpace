@@ -7,11 +7,11 @@ const Select = React.forwardRef(
     return (
       <>
         {label && (
-          <label htmlFor={id} classname={className}>
+          <label htmlFor={id} className={className}>
             {label}
           </label>
         )}
-        <select {...props} id={id} classname={`${className}`} ref={ref}>
+        <select {...props} id={id} className={className} ref={ref}>
           {options.length > 0 &&
             options.map((option) => (
               <option key={option} value={option}>

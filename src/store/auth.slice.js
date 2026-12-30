@@ -3,7 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 // a slice to check if a user is authenticated or not
 const initialState = {
   status: false, // if user is logged in or not
-  userData: {}, // data about the user
+  userData: null, // data about the user
 };
 
 export const authSlice = createSlice({
